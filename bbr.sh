@@ -205,7 +205,7 @@ install_kernel_packages() {
       cp -f "$src" "$workdir/$name" || { rm -rf "$workdir"; die "cannot copy ${src}"; }
     else
       info "downloading ${name}"
-      if ! curl -fsSL --retry 3 --retry-delay 2 --connect-timeout 15 --max-time 600 \
+      if ! curl -fsSL --retry 3 --retry-delay 2 --connect-timeout 15 --max-time 1800 \
            "${MIRROR_URL}/${name}" -o "$workdir/$name"; then
         rm -rf "$workdir"
         die "download failed: ${MIRROR_URL}/${name} (set BBR_MIRROR_URL or pass --local-dir DIR)"
