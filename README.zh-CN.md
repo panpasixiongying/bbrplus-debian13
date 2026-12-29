@@ -45,6 +45,44 @@
 
 ## 快速开始（一个脚本）
 
+### 一键下载执行（直接复制）
+
+下载 `bbr.sh` 并直接执行 `install`（默认算法 `bbrplus`）：
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/panpasixiongying/bbrplus-debian13/v1.0.0/bbr.sh | sudo bash -s -- install
+```
+
+没有 `curl` 用 `wget`：
+
+```bash
+wget -qO- https://raw.githubusercontent.com/panpasixiongying/bbrplus-debian13/v1.0.0/bbr.sh | sudo bash -s -- install
+```
+
+重启并验收：
+
+```bash
+sudo reboot
+# 重新连接后：
+curl -fsSL https://raw.githubusercontent.com/panpasixiongying/bbrplus-debian13/v1.0.0/bbr.sh | bash -s -- status
+```
+
+一行切换算法：
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/panpasixiongying/bbrplus-debian13/v1.0.0/bbr.sh | sudo bash -s -- switch bbr   # 或 bbrplus / bbr1
+```
+
+交互菜单（需要终端，所以先下载到文件再运行）：
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/panpasixiongying/bbrplus-debian13/v1.0.0/bbr.sh -o /tmp/bbr.sh && sudo bash /tmp/bbr.sh
+```
+
+URL 固定在 tag `v1.0.0`，以后 `main` 怎么改都不影响这条命令；想跟进最新脚本把 `v1.0.0` 换成 `main` 即可。
+
+### 手动 clone
+
 ```bash
 git clone https://github.com/panpasixiongying/bbrplus-debian13.git
 cd bbrplus-debian13

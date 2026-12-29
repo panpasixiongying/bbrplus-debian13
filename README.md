@@ -60,6 +60,44 @@ Mirrored assets in [Release `kernel-6.12.107`](https://github.com/panpasixiongyi
 
 ## Quick start
 
+### One-line install (copy & paste)
+
+Downloads `bbr.sh` and runs `install` with the default algorithm (`bbrplus`):
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/panpasixiongying/bbrplus-debian13/v1.0.0/bbr.sh | sudo bash -s -- install
+```
+
+or with `wget`:
+
+```bash
+wget -qO- https://raw.githubusercontent.com/panpasixiongying/bbrplus-debian13/v1.0.0/bbr.sh | sudo bash -s -- install
+```
+
+Reboot and verify:
+
+```bash
+sudo reboot
+# after reconnecting:
+curl -fsSL https://raw.githubusercontent.com/panpasixiongying/bbrplus-debian13/v1.0.0/bbr.sh | bash -s -- status
+```
+
+Switch algorithms in one line:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/panpasixiongying/bbrplus-debian13/v1.0.0/bbr.sh | sudo bash -s -- switch bbr   # or bbrplus / bbr1
+```
+
+Interactive menu (needs a terminal, so download first):
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/panpasixiongying/bbrplus-debian13/v1.0.0/bbr.sh -o /tmp/bbr.sh && sudo bash /tmp/bbr.sh
+```
+
+The URL is pinned to tag `v1.0.0`; replace `v1.0.0` with `main` to follow the latest script.
+
+### Manual clone
+
 ```bash
 git clone https://github.com/panpasixiongying/bbrplus-debian13.git
 cd bbrplus-debian13
