@@ -2,7 +2,7 @@
 
 One-key **BBRplus / BBRv3 / BBRv1** setup for **Debian 13 (trixie) amd64**, using one kernel that carries all three TCP congestion-control algorithms.
 
-> 中文说明（Chinese documentation）：[README.zh-CN.md](README.zh-CN.md)。It is kept in a separate file so this page stays English by default.
+> Chinese documentation (kept in a separate file, not displayed on this page): [README.zh-CN.md](README.zh-CN.md)
 
 ---
 
@@ -77,24 +77,26 @@ RESULT: PASS - cloudy kernel with bbrplus active (qdisc fq)
 sudo ./bbr-menu.sh
 ```
 
+The menu is printed in Chinese in the terminal; pick an option by its number. Layout (English translation):
+
 ```text
 ======================================================
- BBR 加速管理脚本 - Debian 13 (trixie) x86_64
+ BBR Manager - Debian 13 (trixie) x86_64
 ======================================================
- 内核版本 : 6.12.107-cloudy
- 内核状态 : cloudy 内核（含 bbr / bbr1 / bbrplus）
- 当前算法 : bbrplus    队列调度 : fq
- 可用算法 : reno bbr cubic bbr1 bbrplus
+ Kernel       : 6.12.107-cloudy
+ Kernel state : cloudy kernel (bbr / bbr1 / bbrplus included)
+ Active CC    : bbrplus    Qdisc : fq
+ Available CC : reno bbr cubic bbr1 bbrplus
 ------------------------------------------------------
-  1) 安装 / 修复环境（cloudy 内核 + GRUB 固定 + 模块 + sysctl）
-  2) 切换到 BBRplus (bbrplus)  抗丢包、单连接大文件下载
-  3) 切换到 BBRv3   (bbr)     多连接、均衡、低排队
-  4) 切换到 BBRv1   (bbr1)    官方旧版 BBR
-  5) 查看状态与验收
-  6) 重启系统
-  0) 退出
+  1) Install / repair environment (cloudy kernel + GRUB pin + modules + sysctl)
+  2) Switch to BBRplus (bbrplus)  loss tolerance, single-stream downloads
+  3) Switch to BBRv3   (bbr)      multi-connection, balanced, low queueing
+  4) Switch to BBRv1   (bbr1)     legacy BBR
+  5) Show status / verification
+  6) Reboot
+  0) Exit
 ------------------------------------------------------
-请输入数字 [0-6]:
+Enter a number [0-6]:
 ```
 
 | Choice | Action |
