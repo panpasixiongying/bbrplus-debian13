@@ -60,18 +60,18 @@ Mirrored assets in [Release `kernel-6.12.107`](https://github.com/panpasixiongyi
 
 ## Quick start
 
-### One-line install (copy & paste)
+### Download once, then run locally
 
-Downloads `bbr.sh` and runs `install` with the default algorithm (`bbrplus`):
+First time only — download the script to `/usr/local/bin/bbr`, make it executable, and run `install` (default algorithm `bbrplus`):
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/panpasixiongying/bbrplus-debian13/v1.0.0/bbr.sh | sudo bash -s -- install
+sudo curl -fsSL https://raw.githubusercontent.com/panpasixiongying/bbrplus-debian13/v1.0.0/bbr.sh -o /usr/local/bin/bbr && sudo chmod +x /usr/local/bin/bbr && sudo bbr install
 ```
 
 or with `wget`:
 
 ```bash
-wget -qO- https://raw.githubusercontent.com/panpasixiongying/bbrplus-debian13/v1.0.0/bbr.sh | sudo bash -s -- install
+sudo wget -qO /usr/local/bin/bbr https://raw.githubusercontent.com/panpasixiongying/bbrplus-debian13/v1.0.0/bbr.sh && sudo chmod +x /usr/local/bin/bbr && sudo bbr install
 ```
 
 Reboot and verify:
@@ -79,22 +79,20 @@ Reboot and verify:
 ```bash
 sudo reboot
 # after reconnecting:
-curl -fsSL https://raw.githubusercontent.com/panpasixiongying/bbrplus-debian13/v1.0.0/bbr.sh | bash -s -- status
+bbr status
 ```
 
-Switch algorithms in one line:
+From then on use the local `bbr` script — no more downloads:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/panpasixiongying/bbrplus-debian13/v1.0.0/bbr.sh | sudo bash -s -- switch bbr   # or bbrplus / bbr1
+sudo bbr                 # interactive menu
+sudo bbr switch bbr      # BBRv3    (bbrplus | bbr | bbr1)
+sudo bbr switch bbrplus  # BBRplus
+sudo bbr switch bbr1     # BBRv1
+bbr status               # status / verification
 ```
 
-Interactive menu (needs a terminal, so download first):
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/panpasixiongying/bbrplus-debian13/v1.0.0/bbr.sh -o /tmp/bbr.sh && sudo bash /tmp/bbr.sh
-```
-
-The URL is pinned to tag `v1.0.0`; replace `v1.0.0` with `main` to follow the latest script.
+If `/usr/local/bin` is not in your `PATH`, call `/usr/local/bin/bbr` instead. The download URL is pinned to tag `v1.0.0`; replace `v1.0.0` with `main` to fetch the latest script. `install` skips the kernel download when `linux-image-6.12.107-cloudy` is already installed, so re-running it later is safe.
 
 ### Manual clone
 

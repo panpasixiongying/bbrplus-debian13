@@ -45,18 +45,18 @@
 
 ## 快速开始（一个脚本）
 
-### 一键下载执行（直接复制）
+### 只下载一次，之后都跑本地脚本
 
-下载 `bbr.sh` 并直接执行 `install`（默认算法 `bbrplus`）：
+第一次（仅一次）把脚本下载到 `/usr/local/bin/bbr`，加执行权限并执行 `install`（默认算法 `bbrplus`）：
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/panpasixiongying/bbrplus-debian13/v1.0.0/bbr.sh | sudo bash -s -- install
+sudo curl -fsSL https://raw.githubusercontent.com/panpasixiongying/bbrplus-debian13/v1.0.0/bbr.sh -o /usr/local/bin/bbr && sudo chmod +x /usr/local/bin/bbr && sudo bbr install
 ```
 
 没有 `curl` 用 `wget`：
 
 ```bash
-wget -qO- https://raw.githubusercontent.com/panpasixiongying/bbrplus-debian13/v1.0.0/bbr.sh | sudo bash -s -- install
+sudo wget -qO /usr/local/bin/bbr https://raw.githubusercontent.com/panpasixiongying/bbrplus-debian13/v1.0.0/bbr.sh && sudo chmod +x /usr/local/bin/bbr && sudo bbr install
 ```
 
 重启并验收：
@@ -64,22 +64,20 @@ wget -qO- https://raw.githubusercontent.com/panpasixiongying/bbrplus-debian13/v1
 ```bash
 sudo reboot
 # 重新连接后：
-curl -fsSL https://raw.githubusercontent.com/panpasixiongying/bbrplus-debian13/v1.0.0/bbr.sh | bash -s -- status
+bbr status
 ```
 
-一行切换算法：
+之后全部用本地 `bbr` 脚本，不再下载：
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/panpasixiongying/bbrplus-debian13/v1.0.0/bbr.sh | sudo bash -s -- switch bbr   # 或 bbrplus / bbr1
+sudo bbr                 # 交互菜单
+sudo bbr switch bbr      # 切 BBRv3   （可选 bbrplus / bbr / bbr1）
+sudo bbr switch bbrplus  # 切 BBRplus
+sudo bbr switch bbr1     # 切 BBRv1
+bbr status               # 查看状态与验收
 ```
 
-交互菜单（需要终端，所以先下载到文件再运行）：
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/panpasixiongying/bbrplus-debian13/v1.0.0/bbr.sh -o /tmp/bbr.sh && sudo bash /tmp/bbr.sh
-```
-
-URL 固定在 tag `v1.0.0`，以后 `main` 怎么改都不影响这条命令；想跟进最新脚本把 `v1.0.0` 换成 `main` 即可。
+如果 `/usr/local/bin` 不在你的 `PATH` 里，就用 `/usr/local/bin/bbr`。下载 URL 固定在 tag `v1.0.0`；想拉最新脚本把 `v1.0.0` 换成 `main`。`install` 在已安装 `linux-image-6.12.107-cloudy` 时会跳过内核下载，之后重复执行也安全。
 
 ### 手动 clone
 
